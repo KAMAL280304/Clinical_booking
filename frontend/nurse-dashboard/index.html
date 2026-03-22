@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nurse Dashboard – Quick Queue</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Header ──────────────────────────────────────────────── -->
+  <header>
+    <h1>🏥 Nurse Dashboard</h1>
+    <p id="status-bar">Idle</p>
+  </header>
+
+  <!-- ── Doctor Selection ────────────────────────────────────── -->
+  <section class="card" id="doctor-section">
+    <label for="doctor-select">Select Doctor</label>
+    <select id="doctor-select">
+      <option value="">-- Loading doctors... --</option>
+    </select>
+  </section>
+
+  <!-- ── Current Token Display ───────────────────────────────── -->
+  <section class="card" id="token-display">
+    <p class="label">Currently Calling</p>
+    <div id="current-token">–</div>
+    <p class="sub" id="last-issued"></p>
+  </section>
+
+  <!-- ── Action Buttons ──────────────────────────────────────── -->
+  <section class="card" id="actions">
+    <button id="btn-next"   class="btn btn-next">⏭ NEXT</button>
+    <button id="btn-skip"   class="btn btn-skip">⏩ SKIP</button>
+    <button id="btn-recall" class="btn btn-recall">🔁 RECALL</button>
+  </section>
+
+  <!-- ── Recall Input (hidden until RECALL clicked) ──────────── -->
+  <section class="card hidden" id="recall-section">
+    <label for="recall-input">Token number to recall</label>
+    <div class="recall-row">
+      <input id="recall-input" type="number" min="1" placeholder="e.g. 7" />
+      <button id="btn-recall-confirm" class="btn btn-recall">Confirm</button>
+      <button id="btn-recall-cancel"  class="btn btn-secondary">Cancel</button>
+    </div>
+  </section>
+
+  <!-- ── Queue List ───────────────────────────────────────────── -->
+  <section class="card" id="queue-section">
+    <div class="queue-header">
+      <h2>Today's Queue</h2>
+      <span id="auto-refresh-badge">🔄 Auto-refresh: ON</span>
+    </div>
+    <div class="table-wrap">
+      <table id="queue-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Patient Name</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="queue-body">
+          <tr><td colspan="3" class="empty-row">Select a doctor to load queue.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

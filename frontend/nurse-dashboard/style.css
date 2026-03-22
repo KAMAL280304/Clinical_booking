@@ -1,0 +1,223 @@
+/* ─────────────────────────────────────────────────────────
+   style.css – Nurse Dashboard (minimal, clinic-grade UI)
+   ───────────────────────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:          #f0f2f5;
+  --surface:     #ffffff;
+  --border:      #d1d5db;
+  --text:        #111827;
+  --text-muted:  #6b7280;
+  --primary:     #1d4ed8;
+  --skip:        #d97706;
+  --recall:      #7c3aed;
+  --secondary:   #6b7280;
+  --danger:      #dc2626;
+  --success:     #16a34a;
+  --radius:      10px;
+  --shadow:      0 2px 8px rgba(0,0,0,.10);
+}
+
+html { font-size: 16px; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding-bottom: 2rem;
+}
+
+/* ── Header ──────────────────────────────────────────────── */
+header {
+  background: var(--primary);
+  color: #fff;
+  padding: 1rem 1.25rem 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: var(--shadow);
+}
+
+header h1 { font-size: 1.2rem; font-weight: 700; white-space: nowrap; }
+
+#status-bar {
+  font-size: 0.82rem;
+  background: rgba(255,255,255,.18);
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  white-space: nowrap;
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Cards ───────────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin: 0.85rem 0.85rem 0;
+  box-shadow: var(--shadow);
+}
+
+.card label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.88rem;
+  margin-bottom: 0.4rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+/* ── Doctor Select ───────────────────────────────────────── */
+#doctor-select {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+  background: #fff;
+  color: var(--text);
+  cursor: pointer;
+}
+
+#doctor-select:focus { outline: none; border-color: var(--primary); }
+
+/* ── Current Token ───────────────────────────────────────── */
+#token-display { text-align: center; }
+
+#token-display .label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  margin-bottom: 0.3rem;
+}
+
+#current-token {
+  font-size: 4.5rem;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1;
+  margin: 0.2rem 0;
+}
+
+#last-issued {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+/* ── Buttons ─────────────────────────────────────────────── */
+#actions { display: flex; flex-direction: column; gap: 0.75rem; }
+
+.btn {
+  display: block;
+  width: 100%;
+  padding: 1rem;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: .05em;
+  cursor: pointer;
+  color: #fff;
+  transition: opacity .15s, transform .1s;
+  min-height: 60px;
+}
+
+.btn:active  { transform: scale(.97); }
+.btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+
+.btn-next    { background: var(--primary); }
+.btn-skip    { background: var(--skip); }
+.btn-recall  { background: var(--recall); }
+.btn-secondary { background: var(--secondary); font-size: 1rem; font-weight: 600; }
+
+/* ── Recall Input ────────────────────────────────────────── */
+.recall-row { display: flex; gap: 0.5rem; align-items: center; }
+
+#recall-input {
+  flex: 1;
+  padding: 0.65rem 0.75rem;
+  border: 2px solid var(--recall);
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+#recall-input:focus { outline: none; border-color: var(--recall); }
+
+.recall-row .btn { width: auto; flex: 1; font-size: 0.9rem; padding: 0.65rem; min-height: unset; }
+
+/* ── Queue Table ─────────────────────────────────────────── */
+.queue-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem; }
+
+.queue-header h2 { font-size: 1rem; font-weight: 700; }
+
+#auto-refresh-badge {
+  font-size: 0.72rem;
+  color: var(--success);
+  background: #dcfce7;
+  border-radius: 20px;
+  padding: 0.15rem 0.55rem;
+  font-weight: 600;
+}
+
+.table-wrap { overflow-x: auto; }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+
+thead th {
+  background: var(--bg);
+  padding: 0.5rem 0.6rem;
+  text-align: left;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--text-muted);
+  border-bottom: 2px solid var(--border);
+}
+
+tbody tr { border-bottom: 1px solid var(--border); }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: #f9fafb; }
+
+td { padding: 0.55rem 0.6rem; vertical-align: middle; }
+
+td:first-child { font-weight: 800; font-size: 1rem; color: var(--primary); width: 2.5rem; }
+
+.empty-row { text-align: center; color: var(--text-muted); padding: 1.5rem !important; font-style: italic; }
+
+/* ── Status Badges ───────────────────────────────────────── */
+.badge { display: inline-block; padding: 0.18rem 0.55rem; border-radius: 20px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+
+.badge-pending   { background: #dbeafe; color: #1e40af; }
+.badge-called    { background: #d1fae5; color: #065f46; }
+.badge-cancelled { background: #fee2e2; color: #991b1b; }
+.badge-skipped   { background: #fef3c7; color: #92400e; }
+
+tr.row-calling { background: #eff6ff; }
+
+/* ── Utility ─────────────────────────────────────────────── */
+.hidden { display: none !important; }
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (min-width: 480px) { #actions { flex-direction: row; } .btn { font-size: 1.1rem; } }
+
+@media (min-width: 640px) {
+  .card { margin-left: auto; margin-right: auto; max-width: 600px; }
+  header { padding: 1rem 2rem; }
+}
